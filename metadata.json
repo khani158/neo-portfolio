@@ -1,0 +1,6 @@
+{
+  "name": "Neomine",
+  "description": "A modern, futuristic Web3 social mining ecosystem designed for global adoption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
