@@ -16,7 +16,7 @@ export default function Hero() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
           >
-            <div className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-neo-cyan/20 shadow-[0_0_50px_rgba(0,245,212,0.2)]">
+            <div className="relative w-full max-w-[400px] aspect-[9/16] bg-black rounded-2xl overflow-hidden border border-neo-cyan/20 shadow-[0_0_50px_rgba(0,245,212,0.2)]">
               <button 
                 onClick={() => setIsVideoOpen(false)}
                 className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-colors"
@@ -26,7 +26,7 @@ export default function Hero() {
               <iframe 
                 width="100%" 
                 height="100%" 
-                src="https://www.youtube.com/embed/oa77paOi_ic?autoplay=1" 
+                src="https://www.youtube.com/embed/PhOb8S7jvFE?autoplay=1" 
                 title="Neomine Vision" 
                 frameBorder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
