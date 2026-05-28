@@ -2,11 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <title>Neomine Ecosystem</title>
+    <style>
+      #root:empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #030510;
+      }
+      .loader-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .loader-logo-wrapper {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        padding: 4px;
+        background: linear-gradient(135deg, #00F5D4, #7B2FF7);
+        animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .loader-logo {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        transform: scale(1.1);
+      }
+      @keyframes pulse-glow {
+        0%, 100% {
+          box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 50px rgba(0, 245, 212, 0.8), 0 0 30px rgba(123, 47, 247, 0.6);
+        }
+      }
+      .loader-text {
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        color: white;
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        animation: fade-in-out 1.5s ease-in-out infinite alternate;
+      }
+      @keyframes fade-in-out {
+        0% { opacity: 0.5; }
+        100% { opacity: 1; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="loader-container">
+        <div class="loader-logo-wrapper" style="overflow: hidden;">
+          <div style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #030510;">
+             <img src="/logo.jpeg" alt="Loading..." class="loader-logo" />
+          </div>
+        </div>
+        <div class="loader-text">Neomine</div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

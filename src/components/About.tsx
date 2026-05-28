@@ -1,70 +1,95 @@
 import { motion } from 'motion/react';
-import { Smartphone, Wallet, Vote, Image as ImageIcon } from 'lucide-react';
+import { Shield, Sparkles, Globe, Coins } from 'lucide-react';
 
 export default function About() {
   const pillars = [
     {
-      icon: <Smartphone className="w-6 h-6 text-neomine-teal" />,
-      title: "Mobile Mining",
-      desc: "Eco-friendly, battery-efficient mining algorithm that lets anyone participate."
+      icon: Globe,
+      title: "Decentralized Infrastructure",
+      desc: "Built on a custom hybrid blockchain, ensuring lightning-fast finality without compromising layer-1 security.",
+      color: "text-neo-cyan"
     },
     {
-      icon: <Wallet className="w-6 h-6 text-blue-400" />,
-      title: "Future Wallet & Staking",
-      desc: "Non-custodial storage with built-in yield generation mechanisms."
+      icon: Shield,
+      title: "Quantum-Resistant",
+      desc: "Future-proofing the entire ecosystem with post-quantum cryptographic primitives.",
+      color: "text-blue-400"
     },
     {
-      icon: <ImageIcon className="w-6 h-6 text-purple-400" />,
-      title: "NFT Ecosystem",
-      desc: "Exclusive digital assets granting boosting multipliers and platform perks."
+      icon: Sparkles,
+      title: "Deflationary Mechanics",
+      desc: "Algorithmic token burns tied directly to network usage and transaction volume.",
+      color: "text-neo-purple"
     },
     {
-      icon: <Vote className="w-6 h-6 text-pink-400" />,
-      title: "Community Governance",
-      desc: "True decentralization where token holders vote on key protocol upgrades."
+      icon: Coins,
+      title: "Interoperable Assets",
+      desc: "Native cross-chain bridging enabling seamless movement of $NMX across major networks.",
+      color: "text-pink-400"
     }
   ];
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+    <section id="about" className="py-32 relative overflow-hidden bg-neo-bg">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-4xl mx-auto mb-20">
+          <motion.div
+             initial={{ opacity: 0, y: -20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             className="inline-flex justify-center mb-4"
+          >
+             <span className="text-neo-purple font-space tracking-widest text-sm uppercase px-4 py-1.5 rounded-full border border-neo-purple/30 bg-neo-purple/10">The Core Engine</span>
+          </motion.div>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-poppins font-bold mb-6"
+            className="text-5xl md:text-6xl font-space font-bold mb-8 leading-tight text-white"
           >
-            A Vision for <span className="text-gradient">True Decentralization</span>
+            Engineering the <br/> <span className="text-gradient">Financial Singularity</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg text-gray-400"
+            className="text-xl text-gray-400 font-light"
           >
-            Neomine democratizes access to cryptocurrency. By leveraging everyday devices securely, we're building the most inclusive and distributed network on the planet.
+            Neomine is not just an application; it is a foundational protocol. We are democratizing institutional-level crypto mining by routing complex hashing algorithms through an optimized, decentralized mobile fleet.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {pillars.map((pillar, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 * idx }}
-              className="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                {pillar.icon}
-              </div>
-              <h3 className="text-xl font-bold font-poppins mb-3">{pillar.title}</h3>
-              <p className="text-gray-400 leading-relaxed">{pillar.desc}</p>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 * idx, type: "spring", stiffness: 50 }}
+                className="group relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-neo-cyan/20 to-neo-purple/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative p-10 rounded-3xl bg-neo-light/80 border border-white/5 hover:border-white/10 backdrop-blur-xl h-full transition-colors duration-300">
+                  <div className="flex items-start gap-6">
+                    <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 relative overflow-hidden group-hover:scale-110 transition-transform duration-500">
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Icon className={`w-8 h-8 ${pillar.color}`} />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold font-space text-white mb-3 tracking-wide">{pillar.title}</h3>
+                      <p className="text-gray-400 leading-relaxed font-light">{pillar.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
