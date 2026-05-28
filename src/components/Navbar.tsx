@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Menu, X, Hexagon } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,8 +30,8 @@ export default function Navbar() {
             <div className="relative group flex items-center justify-center">
                <div className="absolute inset-0 bg-neo-cyan blur-md opacity-40 group-hover:opacity-70 transition-opacity" />
                <div className="relative w-12 h-12 rounded-full overflow-hidden p-[2px] bg-gradient-to-br from-neo-cyan to-neo-purple shadow-[0_0_15px_rgba(0,245,212,0.5)]">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-neo-bg">
-                    <img src="/logo.jpeg" alt="Neomine Logo" className="w-full h-full object-cover scale-110" />
+                  <div className="w-full h-full rounded-full overflow-hidden bg-transparent flex items-center justify-center">
+                    <img src="/logo.png" alt="Neomine Logo" className="w-[85%] h-[85%] object-contain drop-shadow-[0_0_8px_rgba(0,245,212,0.8)]" />
                   </div>
                </div>
             </div>
@@ -46,7 +47,7 @@ export default function Navbar() {
           </nav>
           
           <div className="hidden md:block">
-            <button className="relative group overflow-hidden px-8 py-3 rounded-full bg-white text-neo-bg font-space font-bold text-sm tracking-widest uppercase transition-transform hover:scale-105">
+            <button onClick={() => toast.info('Neomine Mainnet App is launching soon. Join the waitlist for early access.')} className="relative group overflow-hidden px-8 py-3 rounded-full bg-white text-neo-bg font-space font-bold text-sm tracking-widest uppercase transition-transform hover:scale-105">
                <div className="absolute inset-0 bg-gradient-to-r from-neo-cyan to-neo-purple opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                <span className="relative z-10 group-hover:text-white transition-colors duration-300">Launch App</span>
             </button>
@@ -78,7 +79,7 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <button className="bg-gradient-to-r from-neo-cyan to-neo-purple text-white px-6 py-4 rounded-2xl font-space font-bold tracking-widest uppercase w-full mt-4 shadow-[0_0_20px_rgba(0,245,212,0.3)]">
+            <button onClick={() => toast.info('Neomine Mainnet App is launching soon. Join the waitlist for early access.')} className="bg-gradient-to-r from-neo-cyan to-neo-purple text-white px-6 py-4 rounded-2xl font-space font-bold tracking-widest uppercase w-full mt-4 shadow-[0_0_20px_rgba(0,245,212,0.3)]">
               Launch App
             </button>
           </div>

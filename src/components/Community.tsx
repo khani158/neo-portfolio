@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
 import { Send, Twitter, Shield } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 function DiscordIcon(props: any) {
   return (
@@ -10,6 +12,19 @@ function DiscordIcon(props: any) {
 }
 
 export default function Community() {
+  const [email, setEmail] = useState('');
+
+  const handleJoin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) {
+      toast.error('Please enter an email address');
+      return;
+    }
+    toast.success('Waitlist request open! Sending to khani79zc@gmail.com');
+    window.location.href = `mailto:khani79zc@gmail.com?subject=Neomine Waitlist Request&body=Please add me to the waitlist: ${email}`;
+    setEmail('');
+  };
+
   const socials = [
     { name: 'X / Twitter', icon: Twitter, href: '#', bg: 'hover:bg-[#1DA1F2]' },
     { name: 'Telegram', icon: Send, href: '#', bg: 'hover:bg-[#0088cc]' },
@@ -50,16 +65,18 @@ export default function Community() {
               {/* Newsletter */}
               <div className="max-w-md mx-auto mb-16 relative">
                  <div className="absolute -inset-1 bg-gradient-to-r from-neo-cyan to-neo-purple rounded-full blur opacity-30"></div>
-                 <div className="relative flex items-center bg-neo-bg border border-white/10 rounded-full p-2">
+                 <form onSubmit={handleJoin} className="relative flex items-center bg-neo-bg border border-white/10 rounded-full p-2">
                     <input 
                        type="email" 
+                       value={email}
+                       onChange={(e) => setEmail(e.target.value)}
                        placeholder="Enter your email address" 
                        className="bg-transparent border-none outline-none text-white px-6 w-full font-light"
                     />
-                    <button className="bg-white text-neo-bg px-6 py-3 rounded-full font-space font-bold whitespace-nowrap hover:bg-neo-cyan transition-colors">
+                    <button type="submit" className="bg-white text-neo-bg px-6 py-3 rounded-full font-space font-bold whitespace-nowrap hover:bg-neo-cyan transition-colors">
                        Join Waitlist
                     </button>
-                 </div>
+                 </form>
               </div>
 
               <div className="flex flex-wrap justify-center gap-6">

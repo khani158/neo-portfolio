@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Network, Lock, Zap, Target, ShieldCheck, ChevronRight } from 'lucide-react';
+import { toast } from 'sonner';
 
 const metrics = [
   { icon: Lock, title: "CertiK Audited", desc: "Highest tiers of security validation passed with 98% score." },
@@ -35,11 +36,11 @@ export default function Investors() {
             </p>
             
             <div className="flex gap-4">
-              <button className="bg-white text-neo-bg px-8 py-4 rounded-full font-space font-bold hover:bg-neo-cyan transition-colors duration-300 flex items-center gap-2">
+              <button onClick={() => toast.info('Pitch Deck PDF will be available publicly soon.')} className="bg-white text-neo-bg px-8 py-4 rounded-full font-space font-bold hover:bg-neo-cyan transition-colors duration-300 flex items-center gap-2">
                 Download Pitch Deck
                 <ChevronRight className="w-5 h-5" />
               </button>
-              <button className="glass-card text-white px-8 py-4 rounded-full font-space font-bold hover:bg-white/10 transition-colors duration-300 border-white/20">
+              <button onClick={() => toast.info('CertiK Audit Reports are currently under final review.')} className="glass-card text-white px-8 py-4 rounded-full font-space font-bold hover:bg-white/10 transition-colors duration-300 border-white/20">
                 Audit Reports
               </button>
             </div>
